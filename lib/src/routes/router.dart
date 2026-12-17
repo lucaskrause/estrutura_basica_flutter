@@ -1,27 +1,26 @@
 import 'package:estrutura_basica_flutter/src/routes/routing_constants.dart';
-import 'package:estrutura_basica_flutter/src/screens/home/home.dart';
-import 'package:estrutura_basica_flutter/src/screens/login/login.dart';
-import 'package:estrutura_basica_flutter/src/screens/splash.dart';
-import 'package:flutter/cupertino.dart';
+import 'package:estrutura_basica_flutter/src/screens/home/home_page.dart';
+import 'package:estrutura_basica_flutter/src/screens/login/login_page.dart';
+import 'package:estrutura_basica_flutter/src/screens/splash_page.dart';
 import 'package:flutter/material.dart';
 
-RouteFactory rotas() {
+RouteFactory routes() {
   return (settings) {
     // Object? obj = settings.arguments;
     Widget screen;
 
     switch (settings.name) {
-      case LoginRoute:
-        screen = LoginPage();
+      case loginRoute:
+        screen = const LoginPage();
         break;
-      case HomeRoute:
-        screen = HomePage(title: "Estrutura Basica");
+      case homeRoute:
+        screen = const HomePage(title: "Estrutura Basica");
         break;
-      case SplashRoute:
-        screen = Splash();
+      case splashRoute:
+        screen = const SplashPage();
         break;
       default:
-        screen = LoginPage();
+        screen = const LoginPage();
     }
 
     return MaterialPageRoute(builder: (BuildContext context) => screen);

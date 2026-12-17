@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 class LoginPage extends StatefulWidget {
@@ -21,13 +22,13 @@ class _LoginPageState extends State<LoginPage> {
               Center(
                 child: Image.asset(
                   "assets/img/logo.png",
-                  height: 50,
+                  height: 80,
                   alignment: Alignment.center,
                 ),
               ),
-              const SizedBox(height: 20),
-              TextField(
-                decoration: const InputDecoration(
+              const SizedBox(height: 40),
+              const TextField(
+                decoration: InputDecoration(
                   contentPadding: EdgeInsets.all(5),
                   prefixIcon: Icon(Icons.person),
                   label: Text('Login'),
@@ -50,26 +51,46 @@ class _LoginPageState extends State<LoginPage> {
                 keyboardType: TextInputType.emailAddress,
               ),
               const SizedBox(height: 10),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.end,
+                children: [
+                  TextButton(
+                    onPressed: () {
+                      if (kDebugMode) {
+                        print("esqueci");
+                      }
+                    },
+                    child: const Text(
+                      "Esqueceu sua senha?",
+                      style: TextStyle(
+                        fontSize: 14,
+                        color: Colors.black,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 10),
               ElevatedButton(
-                  onPressed: () {
-                    print('click');
-                  },
-                  style: ButtonStyle(
-                    minimumSize: MaterialStateProperty.all(const Size(1000, 40)),
-                    backgroundColor: MaterialStateProperty.all<Color>(Colors.green),
-                  ),
-                  child: const Text(
-                    'Entrar',
-                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)
-                  ),
-                ),
-              TextButton(
                 onPressed: () {
-                  print("esqueci");
+                  if (kDebugMode) {
+                    print("click");
+                  }
                 },
+                style: ElevatedButton.styleFrom(
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  minimumSize: const Size.fromHeight(50),
+                  backgroundColor: Colors.green,
+                ),
                 child: const Text(
-                  "Esqueceu sua senha?",
-                  style: TextStyle(fontSize: 14),
+                  'Entrar',
+                  style: TextStyle(
+                    fontSize: 18,
+                    color: Colors.white,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
               ),
             ],

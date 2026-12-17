@@ -1,8 +1,8 @@
+// Splash
+const String splashRoute = "Splash";
+
 // Login
-const String LoginRoute = "LoginPage";
+const String loginRoute = "LoginPage";
 
 // Home
-const String HomeRoute = "HomePage";
-
-// Splash
-const String SplashRoute = "Splash";
+const String homeRoute = "HomePage";

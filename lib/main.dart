@@ -1,6 +1,5 @@
 import 'package:estrutura_basica_flutter/src/routes/router.dart';
 import 'package:estrutura_basica_flutter/src/routes/routing_constants.dart';
-import 'package:estrutura_basica_flutter/src/screens/splash.dart';
 import 'package:flutter/material.dart';
 
 void main() {
@@ -17,10 +16,8 @@ class MyApp extends StatelessWidget {
       theme: ThemeData(
         primarySwatch: Colors.blue,
       ),
-      // Gera as rotas para navegação
-      onGenerateRoute: rotas(),
-      // Quando usa rotas ao invés de usar home, deve se usar initialRoute
-      initialRoute: SplashRoute,
+      onGenerateRoute: routes(),
+      initialRoute: splashRoute,
     );
   }
 }
