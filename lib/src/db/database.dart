@@ -6,9 +6,11 @@ class DB {
 
   static const _dbName = 'my_db.db';
   static const version = 1;
-  static String tableCountries = 'CREATE TABLE countries (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, iso_code TEXT NOT NULL UNIQUE)';
-  static String tableStates = 'CREATE TABLE states (id INTEGER PRIMARY KEY AUTOINCREMENT, country_id INTEGER NOT NULL, name TEXT NOT NULL, code TEXT NOT NULL, FOREIGN KEY (country_id) REFERENCES countries(id) ON DELETE RESTRICT, UNIQUE (country_id, code))';
-  static String tableCities = 'CREATE TABLE cities (id INTEGER PRIMARY KEY AUTOINCREMENT, state_id  INTEGER NOT NULL, name TEXT NOT NULL, FOREIGN KEY (state_id) REFERENCES states(id) ON DELETE RESTRICT, UNIQUE (state_id, name))';
+  static const tableCountries = 'CREATE TABLE countries (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, iso_code TEXT NOT NULL UNIQUE)';
+  static const tableStates = 'CREATE TABLE states (id INTEGER PRIMARY KEY AUTOINCREMENT, country_id INTEGER NOT NULL, name TEXT NOT NULL, code TEXT NOT NULL, FOREIGN KEY (country_id) REFERENCES countries(id) ON DELETE RESTRICT, UNIQUE (country_id, code))';
+  static const tableCities = 'CREATE TABLE cities (id INTEGER PRIMARY KEY AUTOINCREMENT, state_id  INTEGER NOT NULL, name TEXT NOT NULL, FOREIGN KEY (state_id) REFERENCES states(id) ON DELETE RESTRICT, UNIQUE (state_id, name))';
+  static const indexStateCountry = 'CREATE INDEX idx_states_country ON states(country_id)';
+  static const indexCityState = 'CREATE INDEX idx_cities_state ON cities(state_id)';
 
   static Database? _instance;
 
@@ -38,8 +40,8 @@ class DB {
       ..execute(tableCountries)
       ..execute(tableStates)
       ..execute(tableCities)
-      ..execute('CREATE INDEX idx_states_country ON states(country_id)')
-      ..execute('CREATE INDEX idx_cities_state ON cities(state_id)');
+      ..execute(indexStateCountry)
+      ..execute(indexCityState);
 
     await batch.commit(noResult: true);
   }

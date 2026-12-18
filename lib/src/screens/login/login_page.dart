@@ -1,3 +1,4 @@
+import 'package:estrutura_basica_flutter/src/routes/routing_constants.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
@@ -76,6 +77,7 @@ class _LoginPageState extends State<LoginPage> {
                   if (kDebugMode) {
                     print("click");
                   }
+                  Navigator.of(context).pushNamedAndRemoveUntil(homeRoute, (route) => false);
                 },
                 style: ElevatedButton.styleFrom(
                   shape: RoundedRectangleBorder(
