@@ -13,15 +13,23 @@ class StateListScreen extends StatefulWidget {
 
 class _StateListScreenState extends State<StateListScreen> {
   final _repo = StateRepository();
-  late Future<List<StateModel>> _future;
+  bool _loading = true;
+  late List<StateModel> _records;
 
   @override
   void initState() {
     super.initState();
-    _future = _repo.getAll();
+    _reload();
   }
 
-  void _reload() => setState(() => _future = _repo.getAll());
+  void _reload() async {
+    setState(() => _loading = true);
+    var aux = await _repo.getAll();
+    setState(() {
+      _records = aux;
+      _loading = false;
+    });
+  }
 
   Future<void> _openForm([StateModel? state]) async {
     final saved = await Navigator.push<bool>(
@@ -49,24 +57,21 @@ class _StateListScreenState extends State<StateListScreen> {
         onPressed: () => _openForm(),
         child: const Icon(Icons.add),
       ),
-      body: FutureBuilder<List<StateModel>>(
-        future: _future,
-        builder: (context, snapshot) {
-          if (snapshot.connectionState != ConnectionState.done) {
+      body: Builder(
+        builder: (context) {
+          if (_loading) {
             return const Center(child: CircularProgressIndicator());
           }
-          if (snapshot.hasError) {
-            return EmptyList(dbErrorMessage(snapshot.error!));
-          }
-          final items = snapshot.data!;
-          if (items.isEmpty) {
+
+          if (_records.isEmpty) {
             return const EmptyList('Nenhum estado cadastrado.\nToque em + para adicionar.');
           }
+          
           return ListView.separated(
-            itemCount: items.length,
+            itemCount: _records.length,
             separatorBuilder: (_, __) => const Divider(height: 1),
             itemBuilder: (_, i) {
-              final s = items[i];
+              final s = _records[i];
               return ListTile(
                 leading: CircleAvatar(child: Text(s.code)),
                 title: Text(s.name),
