@@ -52,39 +52,51 @@ class _StateListScreenState extends State<StateListScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Estados')),
-      floatingActionButton: FloatingActionButton(
-        onPressed: () => _openForm(),
-        child: const Icon(Icons.add),
+      appBar: AppBar(
+        title: const Text('Estados'),
       ),
-      body: Builder(
-        builder: (context) {
-          if (_loading) {
-            return const Center(child: CircularProgressIndicator());
-          }
-
-          if (_records.isEmpty) {
-            return const EmptyList('Nenhum estado cadastrado.\nToque em + para adicionar.');
-          }
-          
-          return ListView.separated(
-            itemCount: _records.length,
-            separatorBuilder: (_, __) => const Divider(height: 1),
-            itemBuilder: (_, i) {
-              final s = _records[i];
-              return ListTile(
-                leading: CircleAvatar(child: Text(s.code)),
-                title: Text(s.name),
-                subtitle: Text(s.countryName ?? ''),
-                onTap: () => _openForm(s),
-                trailing: IconButton(
-                  icon: const Icon(Icons.delete_outline),
-                  onPressed: () => _delete(s),
-                ),
-              );
-            },
-          );
-        },
+      floatingActionButton: FloatingActionButton(
+        backgroundColor: Colors.green,
+        onPressed: () => _openForm(),
+        child: const Icon(Icons.add, color: Colors.white, size: 30),
+      ),
+      body: Padding(
+        padding: const EdgeInsets.all(10),
+        child: Builder(
+          builder: (context) {
+            if (_loading) {
+              return const Center(child: CircularProgressIndicator());
+            }
+        
+            if (_records.isEmpty) {
+              return const EmptyList('Nenhum estado cadastrado.\nToque em + para adicionar.');
+            }
+            
+            return ListView.separated(
+              itemCount: _records.length,
+              separatorBuilder: (_, __) => const SizedBox(height: 10),
+              itemBuilder: (_, i) {
+                final s = _records[i];
+                return RecordOption(
+                  leading: CircleAvatar(
+                    backgroundColor: const Color.fromARGB(255, 148, 202, 150),
+                    child: Text(
+                      s.code,
+                      style: const TextStyle(color: Colors.white),
+                    ),
+                  ),
+                  title: s.name,
+                  subtitle: s.countryName ?? '',
+                  onTap: () => _openForm(s),
+                  trailing: IconButton(
+                    icon: const Icon(Icons.delete_outline),
+                    onPressed: () => _delete(s),
+                  ),
+                );
+              },
+            );
+          },
+        ),
       ),
     );
   }

@@ -1,4 +1,5 @@
 import 'package:estrutura_basica_flutter/src/routes/routing_constants.dart';
+import 'package:estrutura_basica_flutter/src/utils/ui_helpers.dart';
 import 'package:flutter/material.dart';
 
 class HomePage extends StatefulWidget {
@@ -15,27 +16,32 @@ class _HomePageState extends State<HomePage> {
       appBar: AppBar(
         title: const Text('Cadastros'),
       ),
-      body: ListView(
-        children: [
-          ListTile(
-            leading: const Icon(Icons.public),
-            title: const Text('Países'),
-            trailing: const Icon(Icons.chevron_right),
-            onTap: () => Navigator.of(context).pushNamed(countryRoute),
-          ),
-          ListTile(
-            leading: const Icon(Icons.map_outlined),
-            title: const Text('Estados'),
-            trailing: const Icon(Icons.chevron_right),
-            onTap: () => Navigator.of(context).pushNamed(stateRoute),
-          ),
-          ListTile(
-            leading: const Icon(Icons.location_city),
-            title: const Text('Cidades'),
-            trailing: const Icon(Icons.chevron_right),
-            onTap: () => Navigator.of(context).pushNamed(cityRoute),
-          ),
-        ],
+      body: Padding(
+        padding: const EdgeInsets.all(10),
+        child: ListView(
+          children: const [
+            MenuOption(
+              leading: Icons.public,
+              title: 'Países',
+              trailing: Icons.chevron_right,
+              route: countryRoute,
+            ),
+            SizedBox(height: 10),
+            MenuOption(
+              leading: Icons.map_outlined,
+              title: 'Estados',
+              trailing: Icons.chevron_right,
+              route: stateRoute,
+            ),
+            SizedBox(height: 10),
+            MenuOption(
+              leading: Icons.location_city,
+              title: 'Cidades',
+              trailing: Icons.chevron_right,
+              route: cityRoute,
+            ),
+          ],
+        ),
       ),
     );
   }

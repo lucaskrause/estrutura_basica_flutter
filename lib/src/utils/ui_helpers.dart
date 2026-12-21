@@ -57,3 +57,53 @@ class EmptyList extends StatelessWidget {
         ),
       );
 }
+
+class MenuOption extends StatelessWidget {
+  final IconData? leading;
+  final String title;
+  final IconData? trailing;
+  final String route;
+
+  const MenuOption({Key? key, this.leading, required this.title, this.trailing, required this.route}) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return ListTile(
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(5),
+        side: const BorderSide(color: Colors.grey),
+      ),
+      contentPadding: const EdgeInsets.symmetric(vertical: 5, horizontal: 10),
+      leading: Icon(leading),
+      title: Text(title),
+      trailing: const Icon(Icons.chevron_right),
+      onTap: () => Navigator.of(context).pushNamed(route),
+    );
+  }
+}
+
+class RecordOption extends StatelessWidget {
+  final Widget? leading;
+  final String title;
+  final String subtitle;
+  final Widget? trailing;
+  final void Function()? onTap;
+
+  const RecordOption({Key? key, this.leading, required this.title, required this.subtitle, this.trailing, this.onTap}) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return ListTile(
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(5),
+        side: const BorderSide(color: Colors.grey),
+      ),
+      contentPadding: const EdgeInsets.symmetric(vertical: 5, horizontal: 10),
+      leading: leading,
+      title: Text(title),
+      subtitle: Text(subtitle),
+      onTap: onTap,
+      trailing: trailing,
+    );
+  }
+}
