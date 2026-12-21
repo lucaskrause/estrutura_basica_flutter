@@ -8,6 +8,12 @@
       "languageVersion": "3.4"
     },
     {
+      "name": "bloc",
+      "rootUri": "file:///Users/desenvolvimento/.pub-cache/hosted/pub.dev/bloc-9.2.2",
+      "packageUri": "lib/",
+      "languageVersion": "2.14"
+    },
+    {
       "name": "boolean_selector",
       "rootUri": "file:///Users/desenvolvimento/.pub-cache/hosted/pub.dev/boolean_selector-2.1.2",
       "packageUri": "lib/",
@@ -48,6 +54,12 @@
       "rootUri": "file:///Users/desenvolvimento/Documents/flutter/packages/flutter",
       "packageUri": "lib/",
       "languageVersion": "3.7"
+    },
+    {
+      "name": "flutter_bloc",
+      "rootUri": "file:///Users/desenvolvimento/.pub-cache/hosted/pub.dev/flutter_bloc-9.1.2",
+      "packageUri": "lib/",
+      "languageVersion": "2.14"
     },
     {
       "name": "flutter_lints",
@@ -104,6 +116,12 @@
       "languageVersion": "2.12"
     },
     {
+      "name": "nested",
+      "rootUri": "file:///Users/desenvolvimento/.pub-cache/hosted/pub.dev/nested-1.0.0",
+      "packageUri": "lib/",
+      "languageVersion": "2.12"
+    },
+    {
       "name": "path",
       "rootUri": "file:///Users/desenvolvimento/.pub-cache/hosted/pub.dev/path-1.9.1",
       "packageUri": "lib/",
@@ -118,6 +136,12 @@
     {
       "name": "plugin_platform_interface",
       "rootUri": "file:///Users/desenvolvimento/.pub-cache/hosted/pub.dev/plugin_platform_interface-2.1.8",
+      "packageUri": "lib/",
+      "languageVersion": "3.0"
+    },
+    {
+      "name": "provider",
+      "rootUri": "file:///Users/desenvolvimento/.pub-cache/hosted/pub.dev/provider-6.1.6",
       "packageUri": "lib/",
       "languageVersion": "3.0"
     },
@@ -215,10 +239,10 @@
       "name": "estrutura_basica_flutter",
       "rootUri": "../",
       "packageUri": "lib/",
-      "languageVersion": "2.12"
+      "languageVersion": "3.0"
     }
   ],
-  "generated": "2026-12-18T14:48:04.149010Z",
+  "generated": "2026-12-21T18:45:36.494901Z",
   "generator": "pub",
   "generatorVersion": "3.7.2",
   "flutterRoot": "file:///Users/desenvolvimento/Documents/flutter",
